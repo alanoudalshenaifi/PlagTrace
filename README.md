@@ -1,57 +1,30 @@
 # 🔍 PlagTrace – Plagiarism Detection System
+An AI course project (CS 370T) that compares two English texts and reports a similarity score and risk level using a Genetic Algorithm.
 
-A Python-based plagiarism detection project that explores the use of Genetic Algorithms to identify similarities between text documents.
+## Links
+- 🌐 [Live demo](https://plagiarismdemo.netlify.app)
+- 💻 [Run in Google Colab](https://colab.research.google.com/drive/1smWT--ep5RG-wCDVpLNsmjrpkKFWTkw4?usp=sharing)
+- 📊 [Presentation](Plagiarism_Detection_Infinitum.pdf)
+- 🖼️ [Poster](Poster.pdf)
 
-## 🌐 Project Links
+> Note: the poster shows the web demo settings (10 individuals, 20 generations). The notebook uses 20 individuals and 300 generations.
 
-- **Live Demo:** https://plagiarismdemo.netlify.app/
-- **Project Website:** https://sites.google.com/view/plagtrace-pnu/home
+## How It Works
+1. **Preprocessing:** lowercasing, punctuation and stop-word removal, stemming (NLTK)
+2. **Chromosome:** one bit per unique word (selected or not)
+3. **Fitness:** common selected words ÷ total unique words
+4. **Evolution:** selection with elitism, single-point crossover, mutation (20 individuals, 300 generations)
+5. **Output:** High (≥70%), Moderate (40–69%) or Low (<40%)
 
-## 📌 Overview
+## Results
+- The GA reached the exact Jaccard similarity in 198 of 200 test runs.
+- 4 of 6 test cases gave the expected risk level.
 
-PlagTrace is designed to detect textual similarities using Natural Language Processing (NLP) techniques and Genetic Algorithms.
+## Limitations
+Detects matching words only (not synonyms), ignores word order, and supports English only.
 
-The project investigates how evolutionary optimization techniques can be applied to text similarity analysis.
+## My Contribution
+Text preprocessing and problem formulation.
 
-## 🛠️ Technologies
-
-- Python
-- Natural Language Processing (NLP)
-- NLTK
-- Genetic Algorithms
-
-## ⚙️ Key Features
-
-- Text preprocessing and normalization.
-- Tokenization and stop-word removal.
-- Stemming using Porter Stemmer.
-- Genetic Algorithm operations.
-- Text similarity evaluation.
-
-## 🧬 Methodology
-
-The project combines text preprocessing techniques with Genetic Algorithm operations:
-
-1. Text Preprocessing
-2. Population Initialization
-3. Fitness Evaluation
-4. Selection
-5. Crossover
-6. Mutation
-7. Best Solution Identification
-
-## 👩‍💻 My Contribution
-
-Contributed to the implementation and testing of Genetic Algorithm components, particularly selection, crossover, and mutation.
-
-## 🎯 Project Goal
-
-To explore the application of Genetic Algorithms in identifying textual similarities and understanding their potential in plagiarism detection.
-
-## 📂 Project Materials
-
-The repository includes the Python implementation, project poster, and presentation materials.
-
-## 👥 Team
-
-Developed as a collaborative academic project at Princess Nourah bint Abdulrahman University.
+## Team
+Group project (5 students).
